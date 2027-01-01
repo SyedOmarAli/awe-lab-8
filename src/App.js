@@ -1,25 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+
+    const [cart, setCart] = useState(["Headphones", "Mouse"]);
+
+    function addProduct() {
+
+        setCart([...cart, "Keyboard"]);
+
+    }
+
+    return (
+        <div>
+
+            <h1>My Shopping Cart</h1>
+
+            <ul>
+
+                {cart.map((product, index) => (
+
+                    <li key={index}>{product}</li>
+
+                ))}
+
+            </ul>
+
+            <button onClick={addProduct}>
+                Add Keyboard
+            </button>
+
+        </div>
+    );
+
 }
 
 export default App;
